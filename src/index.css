@@ -1,0 +1,337 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --radius-card: 24px;
+  --radius-btn: 16px;
+  --radius-input: 14px;
+  --radius-modal: 30px;
+
+  --color-brand-primary: var(--color-brand-primary);
+  --color-brand-hover: var(--color-brand-hover);
+  --color-brand-glow: var(--color-brand-glow);
+  --color-brand-secondary: var(--color-brand-secondary);
+}
+
+/* Base Customizations & Root Colors */
+:root {
+  --color-brand-primary: #2563eb;
+  --color-brand-hover: #1d4ed8;
+  --color-brand-glow: rgba(37, 99, 235, 0.3);
+  --color-brand-secondary: #14b8a6;
+  
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: rgba(0, 0, 0, 0.2);
+}
+
+/* Theme Preset Variants */
+.theme-classic-cobalt {
+  --color-brand-primary: #3b82f6;
+  --color-brand-hover: #2563eb;
+  --color-brand-glow: rgba(59, 130, 246, 0.35);
+  --color-brand-secondary: #6366f1;
+}
+
+.theme-cyber-emerald {
+  --color-brand-primary: #10b981;
+  --color-brand-hover: #059669;
+  --color-brand-glow: rgba(16, 185, 129, 0.35);
+  --color-brand-secondary: #06b6d4;
+}
+
+.theme-midnight-amethyst {
+  --color-brand-primary: #a855f7;
+  --color-brand-hover: #9333ea;
+  --color-brand-glow: rgba(168, 85, 247, 0.35);
+  --color-brand-secondary: #ec4899;
+}
+
+.theme-solar-gold {
+  --color-brand-primary: #f59e0b;
+  --color-brand-hover: #d97706;
+  --color-brand-glow: rgba(245, 158, 11, 0.35);
+  --color-brand-secondary: #eab308;
+}
+
+.theme-crimson-ruby {
+  --color-brand-primary: #f43f5e;
+  --color-brand-hover: #e11d48;
+  --color-brand-glow: rgba(244, 63, 94, 0.35);
+  --color-brand-secondary: #fb923c;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.4);
+}
+
+/* Luxury 3D Backgrounds Mesh Gradients per Theme Preset */
+.dark-bg-mesh {
+  background-color: #0b0f19;
+  background-size: 100% 100%;
+  background-attachment: fixed;
+  transition: background-color 0.8s ease, background-image 0.8s ease;
+}
+
+.theme-classic-cobalt.dark-bg-mesh {
+  background-color: #0a0e1a;
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(37, 99, 235, 0.16) 0px, transparent 50%),
+    radial-gradient(at 90% 10%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, rgba(139, 92, 246, 0.12) 0px, transparent 50%),
+    radial-gradient(at 10% 80%, rgba(20, 184, 166, 0.04) 0px, transparent 50%);
+}
+
+.theme-cyber-emerald.dark-bg-mesh {
+  background-color: #040908;
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(16, 185, 129, 0.18) 0px, transparent 55%),
+    radial-gradient(at 90% 10%, rgba(6, 182, 212, 0.16) 0px, transparent 55%),
+    radial-gradient(at 50% 80%, rgba(20, 184, 166, 0.12) 0px, transparent 50%);
+}
+
+.theme-midnight-amethyst.dark-bg-mesh {
+  background-color: #0b0717;
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(139, 92, 246, 0.20) 0px, transparent 55%),
+    radial-gradient(at 90% 10%, rgba(236, 72, 153, 0.16) 0px, transparent 55%),
+    radial-gradient(at 50% 80%, rgba(168, 85, 247, 0.12) 0px, transparent 50%);
+}
+
+.theme-solar-gold.dark-bg-mesh {
+  background-color: #0c0a06;
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(245, 158, 11, 0.16) 0px, transparent 55%),
+    radial-gradient(at 90% 10%, rgba(234, 179, 8, 0.14) 0px, transparent 55%),
+    radial-gradient(at 50% 80%, rgba(217, 119, 6, 0.12) 0px, transparent 50%);
+}
+
+.theme-crimson-ruby.dark-bg-mesh {
+  background-color: #0f0507;
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(244, 63, 94, 0.18) 0px, transparent 55%),
+    radial-gradient(at 90% 10%, rgba(251, 146, 60, 0.14) 0px, transparent 55%),
+    radial-gradient(at 50% 80%, rgba(225, 29, 72, 0.12) 0px, transparent 50%);
+}
+
+.light-bg-mesh {
+  background-color: #f8fafc;
+  background-size: 100% 100%;
+  background-attachment: fixed;
+  transition: background-color 0.8s ease, background-image 0.8s ease;
+}
+
+.theme-classic-cobalt.light-bg-mesh {
+  background-color: #f5f8ff;
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(37, 99, 235, 0.07) 0px, transparent 50%),
+    radial-gradient(at 90% 10%, rgba(99, 102, 241, 0.06) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, rgba(139, 92, 246, 0.05) 0px, transparent 50%);
+}
+
+.theme-cyber-emerald.light-bg-mesh {
+  background-color: #f3faf6;
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
+    radial-gradient(at 90% 10%, rgba(6, 182, 212, 0.06) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, rgba(20, 184, 166, 0.05) 0px, transparent 50%);
+}
+
+.theme-midnight-amethyst.light-bg-mesh {
+  background-color: #fbf6ff;
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(139, 92, 246, 0.08) 0px, transparent 50%),
+    radial-gradient(at 90% 10%, rgba(236, 72, 153, 0.06) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, rgba(168, 85, 247, 0.05) 0px, transparent 50%);
+}
+
+.theme-solar-gold.light-bg-mesh {
+  background-color: #fdfbf7;
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(245, 158, 11, 0.07) 0px, transparent 50%),
+    radial-gradient(at 90% 10%, rgba(234, 179, 8, 0.06) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, rgba(217, 119, 6, 0.05) 0px, transparent 50%);
+}
+
+.theme-crimson-ruby.light-bg-mesh {
+  background-color: #fff6f7;
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(244, 63, 94, 0.08) 0px, transparent 50%),
+    radial-gradient(at 90% 10%, rgba(251, 146, 60, 0.06) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, rgba(225, 29, 72, 0.05) 0px, transparent 50%);
+}
+
+/* Premium 3D & Glassmorphism Utilities */
+.glass-panel-dark {
+  background: rgba(11, 15, 26, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08),
+    0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.02),
+    inset 0 1px 2px rgba(255, 255, 255, 0.7),
+    0 25px 50px -12px rgba(15, 23, 42, 0.05);
+}
+
+/* Floating Lift Effects (3D Feel) */
+.lift-effect {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, box-shadow;
+}
+
+.lift-effect:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+
+.dark .lift-effect:hover {
+  box-shadow: 
+    0 30px 60px -10px rgba(0, 0, 0, 0.6),
+    0 0 35px 0px var(--color-brand-glow);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.light .lift-effect:hover {
+  box-shadow: 
+    0 30px 60px -10px rgba(15, 23, 42, 0.12),
+    0 0 30px 0px var(--color-brand-glow);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Interactive 3D Card Shadows & Perspectives */
+.card-3d-tactile {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-3d-tactile:hover {
+  box-shadow: 
+    0 25px 45px rgba(0, 0, 0, 0.4),
+    inset 0 1px 2px rgba(255, 255, 255, 0.2),
+    0 0 25px var(--color-brand-glow);
+}
+
+/* 3D Button Utility */
+.btn-3d {
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+
+.btn-3d:active {
+  transform: translateY(2px) scale(0.98);
+}
+
+/* Glossy Hover Card Border Reflect */
+.reflective-border {
+  position: relative;
+  overflow: hidden;
+}
+
+.reflective-border::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.16),
+    transparent
+  );
+  transition: 0.6s;
+  pointer-events: none;
+}
+
+.reflective-border:hover::before {
+  left: 150%;
+}
+
+/* Neon Glow Indicators */
+.neon-glow-primary {
+  box-shadow: 0 0 20px var(--color-brand-glow);
+}
+
+/* Animated 3D Grid Canvas Background */
+.perspective-grid {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-50px);
+  mask-image: linear-gradient(to top, rgba(0,0,0,1), rgba(0,0,0,0));
+  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1), rgba(0,0,0,0));
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Custom CSS Animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 25s linear infinite;
+}
+
+/* Hide inputs standard icons */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: opacity(0.6);
+  transition: filter 0.2s;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  filter: opacity(1);
+}
